@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOFT SHOWROOM — женская одежда, Красноярск</title>
+<meta name="description" content="LOFT SHOWROOM — шоурум женской одежды в Красноярске. Новые поступления, примерка без спешки, консультация по образу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F2EA;
+  --paper:#FDFBF7;
+  --sand:#E8DCCB;
+  --clay:#C4A484;
+  --ink:#3B342C;
+  --ink-soft:#7A6E60;
+  --line:#DED2C0;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);color:var(--ink);
+  font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,242,234,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.brand{font-family:var(--serif);font-size:23px;letter-spacing:.16em;font-weight:400;white-space:nowrap}
+.brand span{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;color:var(--ink-soft);margin-top:-4px;font-weight:400}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.nav ul a{padding-bottom:3px;border-bottom:1px solid transparent;transition:.3s}
+.nav ul a:hover{color:var(--ink);border-color:var(--clay)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 28px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;transition:.3s;white-space:nowrap;
+}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--cream)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:1px;background:var(--ink);margin:6px 0;transition:.3s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1fr 1.15fr;min-height:calc(100vh - 76px);align-items:center;gap:0}
+.hero__body{padding:70px 60px 70px 0;position:relative;z-index:2}
+.eyebrow{
+  font-size:10.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--ink-soft);
+  display:flex;align-items:center;gap:14px;margin-bottom:30px;
+}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--clay)}
+.hero h1{
+  font-family:var(--serif);font-weight:300;font-size:clamp(44px,6.2vw,92px);
+  line-height:.96;letter-spacing:-.015em;margin-bottom:26px;
+}
+.hero h1 em{font-style:italic;color:var(--clay)}
+.hero p.lead{font-size:18px;color:var(--ink-soft);max-width:430px;margin-bottom:38px;line-height:1.75}
+.hero__actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.hero__meta{display:flex;gap:44px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+.hero__meta div span{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px}
+.hero__meta div b{font-family:var(--serif);font-size:22px;font-weight:400}
+.hero__pic{position:relative;align-self:stretch;min-height:520px}
+.hero__pic img{width:100%;height:100%;object-fit:cover}
+.hero__badge{
+  position:absolute;left:-46px;bottom:64px;background:var(--paper);
+  padding:22px 28px;box-shadow:0 24px 60px -30px rgba(59,52,44,.45);
+  max-width:230px;
+}
+.hero__badge b{font-family:var(--serif);font-size:19px;display:block;font-weight:400;line-height:1.3;margin-bottom:6px}
+.hero__badge p{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);color:var(--sand);overflow:hidden;padding:16px 0;white-space:nowrap}
+.marquee__track{display:inline-flex;gap:46px;animation:slide 42s linear infinite;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+.marquee__track span{display:inline-flex;align-items:center;gap:46px}
+.marquee__track span::after{content:"✦";color:var(--clay)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:110px 0}
+.sec-head{margin-bottom:58px;max-width:640px}
+.sec-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.05;margin-bottom:16px}
+.sec-head p{color:var(--ink-soft);font-size:16.5px}
+.sec-head--row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;max-width:none}
+
+/* ---------- collection ---------- */
+.collection{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.card{position:relative;background:var(--cream);transition:.45s cubic-bezier(.2,.7,.3,1)}
+.card:hover{transform:translateY(-6px)}
+.card__pic{aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--sand)}
+.card__pic img{width:100%;height:100%;object-fit:cover;transition:1.1s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card__pic img{transform:scale(1.06)}
+.card__tag{
+  position:absolute;top:16px;left:16px;background:var(--paper);color:var(--ink);
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;
+}
+.card__body{padding:22px 22px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.card__body h3{font-family:var(--serif);font-size:21px;font-weight:400;line-height:1.25;margin-bottom:4px}
+.card__body small{font-size:12.5px;color:var(--ink-soft);letter-spacing:.04em}
+.card__price{font-family:var(--serif);font-size:20px;white-space:nowrap;padding-top:2px}
+.card__size{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.card__size i{font-style:normal;font-size:11px;letter-spacing:.06em;border:1px solid var(--line);padding:3px 8px;color:var(--ink-soft)}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about__pic{position:relative}
+.about__pic img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.about__pic::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--clay);z-index:-1}
+.about h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,4vw,50px);line-height:1.08;margin-bottom:24px}
+.about p{color:var(--ink-soft);margin-bottom:18px;font-size:16.5px}
+.facts{list-style:none;margin-top:32px;display:grid;gap:0}
+.facts li{display:flex;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+.facts b{font-family:var(--serif);font-weight:400;font-size:19px;min-width:96px;color:var(--clay)}
+
+/* ---------- how ---------- */
+.how{background:var(--ink);color:var(--cream)}
+.how .sec-head p{color:#B7AB9B}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(232,220,203,.18)}
+.step{background:var(--ink);padding:40px 30px}
+.step i{font-family:var(--serif);font-style:italic;font-size:38px;color:var(--clay);display:block;margin-bottom:18px}
+.step h3{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:10px}
+.step p{font-size:14.5px;color:#B7AB9B;line-height:1.65}
+
+/* ---------- contacts ---------- */
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.contacts__info{padding:110px 70px 110px 0}
+.contacts__info h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.4vw,58px);line-height:1.05;margin-bottom:26px}
+.contacts__info p{color:var(--ink-soft);margin-bottom:34px;max-width:400px}
+.cline{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:flex-start}
+.cline:last-of-type{border-bottom:1px solid var(--line);margin-bottom:38px}
+.cline span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);min-width:96px;padding-top:5px}
+.cline b{font-family:var(--serif);font-size:21px;font-weight:400;line-height:1.4}
+.cline b a:hover{color:var(--clay)}
+.contacts__map{background:var(--sand);min-height:100%;display:flex;align-items:center;justify-content:center;padding:40px;text-align:center}
+.contacts__map div p{font-family:var(--serif);font-size:26px;line-height:1.3;margin-bottom:12px}
+.contacts__map div small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:38px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+.foot nav{display:flex;gap:26px}
+.foot nav a:hover{color:var(--ink)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .hero__grid{grid-template-columns:1fr;min-height:0}
+  .hero__body{padding:60px 0 0}
+  .hero__pic{min-height:440px;margin-top:44px}
+  .hero__badge{left:auto;right:20px;bottom:-30px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:22px}
+  .about{grid-template-columns:1fr;gap:46px}
+  .about__pic{order:-1}
+  .about__pic::after{inset:14px -14px -14px 14px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .contacts{grid-template-columns:1fr}
+  .contacts__info{padding:80px 0}
+  .contacts__map{padding:70px 30px}
+  .nav ul{display:none}
+  .burger{display:block}
+  header.open .nav ul{
+    display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--paper);border-bottom:1px solid var(--line);padding:10px 24px 22px;
+  }
+  header.open .nav ul li{border-bottom:1px solid var(--line)}
+  header.open .nav ul a{display:block;padding:16px 0;border:0}
+  .nav>.btn{display:none}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .hero__body{padding:44px 0 0}
+  .hero h1{font-size:clamp(38px,11vw,54px)}
+  .hero p.lead{font-size:16px;margin-bottom:30px}
+  .hero__actions{gap:10px}
+  .hero__actions .btn{width:100%;justify-content:center}
+  .hero__meta{gap:26px;padding-top:22px}
+  .hero__meta div b{font-size:18px}
+  .hero__pic{min-height:380px;margin-top:34px}
+  .hero__badge{position:static;margin:18px 0 0;max-width:none;box-shadow:none}
+  section{padding:70px 0}
+  .grid{grid-template-columns:1fr;gap:26px}
+  .card__body{padding:18px 18px 22px}
+  .sec-head--row{flex-direction:column;align-items:flex-start}
+  .steps{grid-template-columns:1fr}
+  .step{padding:30px 24px}
+  .contacts__info{padding:70px 0}
+  .cline span{min-width:80px}
+  .cline b{font-size:18px}
+  .foot{flex-direction:column;align-items:flex-start;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top">LOFT SHOWROOM<span>Красноярск</span></a>
+    <ul>
+      <li><a href="#collection">Коллекция</a></li>
+      <li><a href="#about">О шоуруме</a></li>
+      <li><a href="#how">Как это работает</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <a class="btn btn--ghost" href="#contacts">Записаться на примерку</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="padding:0">
+    <div class="wrap hero__grid">
+      <div class="hero__body rv">
+        <div class="eyebrow">Женская одежда · примерка без спешки</div>
+        <h1>Вещи, которые <em>хочется</em> носить каждый день</h1>
+        <p class="lead">Небольшой шоурум в центре Красноярска. Каждую модель мы отбираем руками — по крою, по ткани, по тому, как она сидит на живом человеке.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#contacts">Записаться на примерку</a>
+          <a class="btn btn--ghost" href="#collection">Посмотреть коллекцию</a>
+        </div>
+        <div class="hero__meta">
+          <div><span>Подписчиков</span><b>3 100+</b></div>
+          <div><span>Поступлений в месяц</span><b>4–6</b></div>
+          <div><span>Часы</span><b>11:00–20:00</b></div>
+        </div>
+      </div>
+      <div class="hero__pic">
+        <img src="img/hero.jpg" alt="Интерьер LOFT SHOWROOM" width="1800" height="1200" loading="eager">
+        <div class="hero__badge">
+          <b>Примерять — спокойно</b>
+          <p>Отдельная комната, зеркала и время без очередей.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Новые поступления</span><span>Примерка без спешки</span><span>Подбор образа</span><span>Доставка по городу</span>
+      <span>Новые поступления</span><span>Примерка без спешки</span><span>Подбор образа</span><span>Доставка по городу</span>
+    </div>
+  </div>
+
+  <section class="collection" id="collection">
+    <div class="wrap">
+      <div class="sec-head sec-head--row rv">
+        <div>
+          <h2>Сейчас в шоуруме</h2>
+          <p>Позиции обновляются каждую неделю. То, что вы видите здесь, есть в наличии или придёт под заказ.</p>
+        </div>
+        <a class="btn btn--ghost" href="#contacts">Примерить всё</a>
+      </div>
+
+      <div class="grid">
+        <article class="card rv">
+          <div class="card__pic">
+            <img src="img/item-1.jpg" alt="Льняная блуза" loading="lazy">
+            <span class="card__tag">Новинка</span>
+          </div>
+          <div class="card__body">
+            <div>
+              <h3>Льняная блуза</h3>
+              <small>Молочный · лён 100%</small>
+              <div class="card__size"><i>S</i><i>M</i><i>L</i></div>
+            </div>
+            <div class="card__price">4 290 ₽</div>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="card__pic">
+            <img src="img/item-2.jpg" alt="Шёлковое платье" loading="lazy">
+            <span class="card__tag">Хит</span>
+          </div>
+          <div class="card__body">
+            <div>
+              <h3>Шёлковое платье</h3>
+              <small>Кремовый · шёлк-атлас</small>
+              <div class="card__size"><i>S</i><i>M</i></div>
+            </div>
+            <div class="card__price">8 900 ₽</div>
+          </div>
+        </article>
+
+        <article class="card rv">
+          <div class="card__pic">
+            <img src="img/item-3.jpg" alt="Комплект из твида" loading="lazy">
+            <span class="card__tag">Ликвидация</span>
+          </div>
+          <div class="card__body">
+            <div>
+              <h3>Комплект с жилетом</h3>
+              <small>Песочный · костюмная ткань</small>
+              <div class="card__size"><i>M</i><i>L</i><i>XL</i></div>
+            </div>
+            <div class="card__price">6 490 ₽</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="about__pic rv">
+        <img src="img/detail.jpg" alt="Деталь образа в шоуруме" loading="lazy">
+      </div>
+      <div class="rv">
+        <div class="eyebrow">О шоуруме</div>
+        <h2>Не магазин, а комната, где можно подумать</h2>
+        <p>Мы не ставим вещи рядами и не торопим с выбором. Приходите, перемеряйте, сфотографируйте, уходите подумать — и возвращайтесь, если вещь действительно ваша.</p>
+        <p>Каждую модель отбирает хозяйка шоурума: смотрит посадку на разных типах фигур, проверяет, как ткань ведёт себя после стирки. Если вещь сядет не всем — мы её не берём.</p>
+        <ul class="facts">
+          <li><b>4–6</b> новых поступлений в месяц</li>
+          <li><b>60 мин</b> на примерку — ваш слот, никто не торопит</li>
+          <li><b>Центр</b> города, удобная парковка у входа</li>
+          <li><b>Подбор</b> образа под событие — бесплатно</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Как попасть в шоурум</h2>
+        <p>Четыре шага — от сообщения до покупки. Без регистраций и очередей.</p>
+      </div>
+      <div class="steps">
+        <div class="step rv"><i>01</i><h3>Напишите</h3><p>Сообщением в ВК или по телефону — скажите, что хотите примерить.</p></div>
+        <div class="step rv"><i>02</i><h3>Выберите время</h3><p>Подберём слот и отложим нужные размеры заранее.</p></div>
+        <div class="step rv"><i>03</i><h3>Приходите</h3><p>Отдельная примерочная, зеркала, спокойная обстановка.</p></div>
+        <div class="step rv"><i>04</i><h3>Забирайте</h3><p>Оформим покупку на месте. Доставка по городу — по договорённости.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" style="padding:0">
+    <div class="wrap contacts">
+      <div class="contacts__info rv">
+        <div class="eyebrow">Контакты</div>
+        <h2>Приходите<br>на примерку</h2>
+        <p>Мы на связи каждый день с 11:00 до 20:00. Отвечаем в ВК обычно в течение часа.</p>
+        <div class="cline"><span>Адрес</span><b>г. Красноярск,<br>ул. Мира, 00</b></div>
+        <div class="cline"><span>Телефон</span><b><a href="tel:+79000000000">+7 900 000-00-00</a></b></div>
+        <div class="cline"><span>ВКонтакте</span><b><a href="#" rel="noopener">vk.com/loftroom24</a></b></div>
+        <a class="btn" href="#" rel="noopener">Написать в ВК</a>
+      </div>
+      <div class="contacts__map">
+        <div>
+          <p>Вход со двора,<br>второй этаж</p>
+          <small>Схема проезда — по запросу</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand" style="font-size:19px">LOFT SHOWROOM</div>
+    <nav>
+      <a href="#collection">Коллекция</a>
+      <a href="#about">О шоуруме</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div>© 2026 · Красноярск</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr');
+  var burger=hdr.querySelector('.burger');
+  burger.addEventListener('click',function(){
+    var open=hdr.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  hdr.querySelectorAll('.nav a').forEach(function(a){
+    a.addEventListener('click',function(){hdr.classList.remove('open');burger.setAttribute('aria-expanded','false');});
+  });
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.rv').forEach(function(el,i){
+      el.style.transitionDelay=(i%3*70)+'ms';
+      io.observe(el);
+    });
+  }else{
+    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
